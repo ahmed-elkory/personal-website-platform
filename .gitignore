@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+target/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Java
+*.class
+
+# Local Spring Boot configuration (contains local credentials)
+backend/src/main/resources/application-local.properties
+
+# Local test database credentials
+backend/src/test/resources/application-test.properties
+
+# User-uploaded files
+/uploads/
+
+# Runtime uploads
+**/uploads/
+
+# Generated TypeScript build information
+*.tsbuildinfo
+
+# Temporary review archives
+*-review.zip

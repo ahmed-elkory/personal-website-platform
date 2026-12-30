@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+      body {
+        overscroll-behavior-y: auto;
+      }
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-dim": "#cbdbf5",
+            "primary-container": "#1d4ed8",
+            "outline-variant": "#c4c5d7",
+            "on-secondary": "#ffffff",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#bec6e0",
+            "surface-variant": "#d3e4fe",
+            "primary": "#1d4ed8",
+            "primary-hover": "#1e40af",
+            "background": "#f8f9ff",
+            "inverse-surface": "#213145",
+            "inverse-primary": "#b7c4ff",
+            "outline": "#747686",
+            "on-secondary-container": "#5c647a",
+            "on-tertiary": "#ffffff",
+            "secondary": "#565e74",
+            "on-surface-variant": "#434655",
+            "surface-bright": "#f8f9ff",
+            "on-secondary-fixed-variant": "#3f465c",
+            "on-error": "#ffffff",
+            "surface-container-highest": "#d3e4fe",
+            "tertiary-container": "#006387",
+            "secondary-fixed": "#dae2fd",
+            "surface-container": "#e5eeff",
+            "primary-fixed": "#dce1ff",
+            "surface-tint": "#2151da",
+            "on-primary": "#ffffff",
+            "surface-container-high": "#dce9ff",
+            "inverse-on-surface": "#eaf1ff",
+            "on-primary-container": "#cad3ff",
+            "tertiary-fixed-dim": "#7bd0ff",
+            "tertiary": "#004a66",
+            "on-primary-fixed": "#001551",
+            "on-tertiary-container": "#a3dcff",
+            "on-background": "#0f172a",
+            "surface-container-low": "#eff4ff",
+            "on-surface": "#0f172a",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed": "#001e2c",
+            "primary-fixed-dim": "#b7c4ff",
+            "on-secondary-fixed": "#131b2e",
+            "on-error-container": "#93000a",
+            "tertiary-fixed": "#c4e7ff",
+            "on-primary-fixed-variant": "#0039b5",
+            "secondary-container": "#dae2fd",
+            "surface": "#f8f9ff",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed-variant": "#004c69"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.375rem",
+            "xl": "0.5rem",
+            "2xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "space-2xs": "0.25rem",
+            "space-xs": "0.5rem",
+            "space-sm": "0.75rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-2xl": "3rem",
+            "space-3xl": "4.5rem",
+            "space-4xl": "6rem",
+            "margin-mobile": "1.25rem",
+            "margin-desktop": "2rem",
+            "gutter": "1.5rem",
+            "container-max": "1120px"
+          },
+          fontFamily: {
+            "headline-sm": ["Hanken Grotesk", "sans-serif"],
+            "headline-md": ["Hanken Grotesk", "sans-serif"],
+            "headline-lg": ["Hanken Grotesk", "sans-serif"],
+            "display-hero": ["Hanken Grotesk", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "label-tech": ["JetBrains Mono", "monospace"],
+            "label-eyebrow": ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface-container-lowest font-body-md text-body-md text-on-surface antialiased overflow-x-hidden">
+<!-- Top Navigation Header -->
+<header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant/40">
+<div class="h-16 max-w-container-max mx-auto px-margin-mobile sm:px-space-xl lg:px-margin-desktop flex items-center justify-between">
+<a class="flex items-center gap-space-xs group" data-path="work" href="#">
+<span class="font-headline-sm text-[18px] sm:text-[20px] text-on-surface font-bold tracking-tight">DEVPORTFOLIO</span>
+<span class="font-label-tech text-[11px] sm:text-label-tech text-primary bg-secondary-container/80 px-2 py-0.5 rounded font-semibold">ARCH//SYS</span>
+</a>
+<div class="flex items-center gap-space-md sm:gap-space-lg">
+<nav class="hidden sm:flex items-center gap-space-md md:gap-space-lg">
+<a class="font-body-sm text-[14px] text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="work" href="#">Work</a>
+<a class="font-body-sm text-[14px] text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="skills" href="#">Skills</a>
+<a aria-current="page" class="font-body-sm text-[14px] text-primary font-semibold border-b-2 border-primary py-1" data-path="about" href="#">About</a>
+<a class="font-body-sm text-[14px] text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="contact" href="#">Contact</a>
+</nav>
+<div class="flex items-center gap-space-xs sm:gap-space-sm pl-space-xs sm:pl-space-sm sm:border-l sm:border-outline-variant/40">
+<button aria-label="Toggle system theme" class="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 p-2 sm:p-space-xs rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">light_mode</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm shrink-0">
+<span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Wrapper -->
+<main class="w-full pt-16 bg-surface-container-lowest min-h-screen">
+<div class="max-w-container-max mx-auto px-margin-mobile sm:px-space-xl lg:px-margin-desktop py-space-xl md:py-space-3xl w-full flex flex-col gap-space-2xl md:gap-space-4xl">
+<!-- Hero / Philosophy Section -->
+<section class="max-w-3xl flex flex-col items-start">
+<div class="flex items-center gap-2 mb-space-sm">
+<span class="w-2 h-2 rounded-full bg-primary shrink-0"></span>
+<span class="font-label-eyebrow text-[12px] uppercase text-primary font-semibold tracking-wider">About Me</span>
+</div>
+<h1 class="font-display-hero text-[32px] sm:text-[42px] md:text-[54px] lg:text-[56px] text-on-surface leading-[1.12] tracking-tight font-bold mb-space-md">
+          Building scalable systems with a pragmatic mindset.
+        </h1>
+<p class="font-body-lg text-[16px] sm:text-[17px] md:text-[18px] text-secondary leading-relaxed mb-space-md sm:mb-space-lg">
+          I navigate the complexity of modern backend architecture by focusing on simplicity, reliability, and maintainable code. My goal isn't just to write code, but to solve business problems efficiently.
+        </p>
+<!-- Stats Chips -->
+<div class="flex flex-wrap items-center gap-2 sm:gap-space-sm pt-1">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/30 text-secondary">
+<span class="material-symbols-outlined text-[16px] text-primary">verified</span>
+<span class="font-label-tech text-[12px] font-semibold text-on-surface">10+ Yrs Distributed Systems</span>
+</div>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/30 text-secondary">
+<span class="material-symbols-outlined text-[16px] text-primary">speed</span>
+<span class="font-label-tech text-[12px] font-semibold text-on-surface">99.99% Availability</span>
+</div>
+</div>
+</section>
+<!-- Engineering Approach Section -->
+<section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg md:gap-space-xl lg:gap-space-2xl items-start">
+<!-- Left Column: Context -->
+<div class="lg:col-span-4 flex flex-col gap-space-xs sm:gap-space-sm">
+<h2 class="font-headline-md text-[24px] sm:text-[28px] text-on-surface font-semibold tracking-tight">Engineering Approach</h2>
+<p class="font-body-md text-[15px] text-secondary leading-relaxed">
+              My philosophy revolves around making informed trade-offs. Not every problem needs a microservice, and not every solution needs to scale to millions of users on day one.
+            </p>
+<div class="flex items-center gap-space-xs mt-space-xs sm:mt-space-md text-primary font-medium">
+<span class="material-symbols-outlined text-[18px]">architecture</span>
+<span class="font-label-tech text-[12px] tracking-wide">ARCHITECTURAL_PRINCIPLES.MD</span>
+</div>
+</div>
+<!-- Right Column: 3 Architectural Pillars -->
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<!-- Pillar 1 -->
+<div class="bg-surface-container-low p-space-md sm:p-space-lg md:p-space-xl rounded-xl transition-colors duration-200 hover:bg-surface-container/70 border border-outline-variant/30">
+<div class="flex flex-col sm:flex-row items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shrink-0 shadow-sm border border-outline-variant/20">
+<span class="material-symbols-outlined text-[22px]">rocket_launch</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+<h3 class="font-headline-sm text-[18px] sm:text-[20px] text-on-surface font-semibold">MVP vs. Scalability</h3>
+<span class="font-label-tech text-[11px] text-primary font-medium bg-secondary-container/60 px-2 py-0.5 rounded">Iterative Architecture</span>
+</div>
+<p class="font-body-md text-[14px] sm:text-[15px] text-secondary leading-relaxed">
+                    I believe in the “Make it work, make it right, make it fast” methodology. For an MVP, I prioritize velocity and modularity. I architect systems that are loosely coupled, allowing us to swap out components as scalability demands increase without a complete rewrite. Premature optimization is the root of all evil, but poor architectural boundaries are the root of technical debt.
+                  </p>
+</div>
+</div>
+</div>
+<!-- Pillar 2 -->
+<div class="bg-surface-container-low p-space-md sm:p-space-lg md:p-space-xl rounded-xl transition-colors duration-200 hover:bg-surface-container/70 border border-outline-variant/30">
+<div class="flex flex-col sm:flex-row items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shrink-0 shadow-sm border border-outline-variant/20">
+<span class="material-symbols-outlined text-[22px]">balance</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+<h3 class="font-headline-sm text-[18px] sm:text-[20px] text-on-surface font-semibold">Technical Trade-offs</h3>
+<span class="font-label-tech text-[11px] text-primary font-medium bg-secondary-container/60 px-2 py-0.5 rounded">Boring Tech First</span>
+</div>
+<p class="font-body-md text-[14px] sm:text-[15px] text-secondary leading-relaxed">
+                    Every technology choice has a cost. I evaluate tools based on team familiarity, ecosystem maturity, and long-term maintenance overhead. I prefer boring technology (like PostgreSQL and stable REST/gRPC APIs) for critical paths, reserving experimental tech for isolated, non-critical services where failure is an option and learning is the goal.
+                  </p>
+</div>
+</div>
+</div>
+<!-- Pillar 3 -->
+<div class="bg-surface-container-low p-space-md sm:p-space-lg md:p-space-xl rounded-xl transition-colors duration-200 hover:bg-surface-container/70 border border-outline-variant/30">
+<div class="flex flex-col sm:flex-row items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shrink-0 shadow-sm border border-outline-variant/20">
+<span class="material-symbols-outlined text-[22px]">monitoring</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+<h3 class="font-headline-sm text-[18px] sm:text-[20px] text-on-surface font-semibold">Reliability &amp; Observability</h3>
+<span class="font-label-tech text-[11px] text-primary font-medium bg-secondary-container/60 px-2 py-0.5 rounded">Zero Blind Spots</span>
+</div>
+<p class="font-body-md text-[14px] sm:text-[15px] text-secondary leading-relaxed">
+                    A system you can't monitor is a system you can't trust. I bake observability into the design phase—structured logging, distributed tracing, and critical metrics are not afterthoughts. I design for failure, implementing circuit breakers, retries with backoff, and graceful degradation to ensure the system remains resilient under pressure.
+                  </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Experience Section -->
+<section>
+<div class="mb-space-lg sm:mb-space-xl">
+<h2 class="font-headline-md text-[24px] sm:text-[28px] text-on-surface font-semibold tracking-tight">Technical Experience</h2>
+</div>
+<!-- Experience Timeline Grid -->
+<div class="relative pl-6 sm:pl-space-xl flex flex-col gap-space-xl sm:gap-space-2xl before:absolute before:left-[7px] sm:before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-surface-container-high">
+<!-- Role 1 -->
+<div class="relative flex flex-col gap-space-xs">
+<div class="absolute -left-[calc(1.5rem+7px)] sm:-left-[calc(2rem+11px)] top-1.5 w-3.5 h-3.5 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-sm">
+<div class="w-2 h-2 rounded-full bg-primary ring-4 ring-surface-container-lowest"></div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-space-2xs">
+<h3 class="font-headline-sm text-[18px] sm:text-[20px] text-on-surface font-semibold">Senior Backend Engineer</h3>
+<span class="font-label-tech text-[12px] text-secondary tracking-wider">2021 — Present</span>
+</div>
+<p class="font-body-sm text-[14px] text-primary font-medium mb-1">FinTech Solutions Inc.</p>
+<ul class="flex flex-col gap-space-xs font-body-md text-[14px] sm:text-[15px] text-secondary">
+<li class="flex items-start gap-2">
+<span class="text-primary font-bold leading-relaxed shrink-0">•</span>
+<span>Architected a high-throughput payment processing engine capable of handling <strong class="text-on-surface font-semibold">5,000 TPS</strong> with 99.99% uptime.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="text-primary font-bold leading-relaxed shrink-0">•</span>
+<span>Led the migration from a monolithic Rails application to a Go-based microservices architecture, reducing infrastructure costs by <strong class="text-on-surface font-semibold">40%</strong>.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="text-primary font-bold leading-relaxed shrink-0">•</span>
+<span>Implemented a real-time fraud detection system using Apache Kafka and Redis, decreasing fraudulent transactions by <strong class="text-on-surface font-semibold">15%</strong> within the first quarter.</span>
+</li>
+</ul>
+</div>
+<!-- Role 2 -->
+<div class="relative flex flex-col gap-space-xs">
+<div class="absolute -left-[calc(1.5rem+7px)] sm:-left-[calc(2rem+11px)] top-1.5 w-3.5 h-3.5 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-sm">
+<div class="w-2 h-2 rounded-full bg-secondary ring-4 ring-surface-container-lowest"></div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-space-2xs">
+<h3 class="font-headline-sm text-[18px] sm:text-[20px] text-on-surface font-semibold">Systems Architect Lead</h3>
+<span class="font-label-tech text-[12px] text-secondary tracking-wider">2018 — 2021</span>
+</div>
+<p class="font-body-sm text-[14px] text-primary font-medium mb-1">CloudScale Data</p>
+<ul class="flex flex-col gap-space-xs font-body-md text-[14px] sm:text-[15px] text-secondary">
+<li class="flex items-start gap-2">
+<span class="text-secondary font-bold leading-relaxed shrink-0">•</span>
+<span>Designed a multi-tenant SaaS platform serving enterprise clients, focusing on data isolation and compliance (SOC2 Type II certification).</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="text-secondary font-bold leading-relaxed shrink-0">•</span>
+<span>Optimized database query performance for distributed PostgreSQL clusters, reducing average p95 latency from 800ms down to <strong class="text-on-surface font-semibold">120ms</strong>.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="text-secondary font-bold leading-relaxed shrink-0">•</span>
+<span>Established production CI/CD pipelines and infrastructure as code (IaC) using Terraform, slashing blue-green deployment times from hours to minutes.</span>
+</li>
+</ul>
+</div>
+<!-- Role 3 -->
+<div class="relative flex flex-col gap-space-xs">
+<div class="absolute -left-[calc(1.5rem+7px)] sm:-left-[calc(2rem+11px)] top-1.5 w-3.5 h-3.5 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-sm">
+<div class="w-2 h-2 rounded-full bg-outline-variant ring-4 ring-surface-container-lowest"></div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-space-2xs">
+<h3 class="font-headline-sm text-[18px] sm:text-[20px] text-on-surface font-semibold">Software Engineer</h3>
+<span class="font-label-tech text-[12px] text-secondary tracking-wider">2015 — 2018</span>
+</div>
+<p class="font-body-sm text-[14px] text-primary font-medium mb-1">StartUp Alpha</p>
+<ul class="flex flex-col gap-space-xs font-body-md text-[14px] sm:text-[15px] text-secondary">
+<li class="flex items-start gap-2">
+<span class="text-outline font-bold leading-relaxed shrink-0">•</span>
+<span>Developed high-availability RESTful APIs for core consumer mobile applications handling over <strong class="text-on-surface font-semibold">100k+ DAU</strong>.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="text-outline font-bold leading-relaxed shrink-0">•</span>
+<span>Implemented automated integration testing suites that elevated production code coverage from 20% to <strong class="text-on-surface font-semibold">85%</strong>.</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Learning Path & Current Focus Section -->
+<section>
+<div class="bg-surface-container-low p-space-md sm:p-space-xl lg:p-space-2xl rounded-xl border border-outline-variant/30">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg sm:gap-space-xl items-start">
+<!-- Left Meta -->
+<div class="lg:col-span-5 flex flex-col justify-between gap-space-md sm:gap-space-lg">
+<div>
+<span class="font-label-eyebrow text-[12px] uppercase text-primary font-semibold tracking-wider block mb-space-2xs">Continuous Improvement</span>
+<h2 class="font-headline-lg text-[22px] sm:text-[28px] md:text-[34px] text-on-surface tracking-tight font-semibold mb-space-sm">
+                  Learning Path &amp; Current Focus
+                </h2>
+<p class="font-body-md text-[14px] sm:text-[15px] text-secondary leading-relaxed">
+                  The tech landscape never stops evolving. Currently, I am deepening my expertise in distributed consensus systems, sub-millisecond memory-safe runtimes, and next-generation cloud architectures.
+                </p>
+</div>
+<div>
+<a class="inline-flex items-center gap-space-xs font-body-md text-[15px] text-primary font-semibold hover:text-on-surface transition-colors group min-h-[44px] py-1" href="#">
+<span>View my tech radar</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Right: Research Modules -->
+<div class="lg:col-span-7 flex flex-col gap-space-md">
+<!-- Item 1 -->
+<div class="bg-surface-container-lowest p-space-md sm:p-space-lg rounded-xl shadow-sm border border-outline-variant/20 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-headline-sm text-[16px] sm:text-[18px] text-on-surface font-semibold">DeFi &amp; Distributed Consensus</span>
+<span class="font-label-tech text-[11px] sm:text-label-tech bg-secondary-container text-primary font-semibold px-2 py-0.5 rounded shrink-0">Active</span>
+</div>
+<p class="font-body-sm text-[13px] sm:text-[14px] text-secondary leading-relaxed">
+                  Exploring smart contract formal verification, consensus algorithms, and Layer 2 state rollup scaling solutions on Optimism and Arbitrum.
+                </p>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden mt-1">
+<div class="bg-primary h-full rounded-full w-[78%] transition-all duration-500"></div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container-lowest p-space-md sm:p-space-lg rounded-xl shadow-sm border border-outline-variant/20 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-headline-sm text-[16px] sm:text-[18px] text-on-surface font-semibold">High-Concurrency Rust Systems</span>
+<span class="font-label-tech text-[11px] sm:text-label-tech bg-surface-container-high text-on-surface-variant font-semibold px-2 py-0.5 rounded shrink-0">Deep Dive</span>
+</div>
+<p class="font-body-sm text-[13px] sm:text-[14px] text-secondary leading-relaxed">
+                  Mastering memory safety guarantees, zero-cost abstractions, and asynchronous I/O with Tokio for ultra low-latency network telemetry tools.
+                </p>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden mt-1">
+<div class="bg-primary h-full rounded-full w-[62%] transition-all duration-500"></div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="bg-surface-container-lowest p-space-md sm:p-space-lg rounded-xl shadow-sm border border-outline-variant/20 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-headline-sm text-[16px] sm:text-[18px] text-on-surface font-semibold">Cloud-Native Architecture</span>
+<span class="font-label-tech text-[11px] sm:text-label-tech bg-surface-container text-secondary font-semibold px-2 py-0.5 rounded shrink-0">Refining</span>
+</div>
+<p class="font-body-sm text-[13px] sm:text-[14px] text-secondary leading-relaxed">
+                  Investigating cold-start reductions, distributed orchestration, event-driven step functions, and edge compute execution models.
+                </p>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden mt-1">
+<div class="bg-primary h-full rounded-full w-[88%] transition-all duration-500"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Collaboration CTA Banner -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md sm:p-space-xl lg:p-space-2xl border border-outline-variant/40 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md sm:gap-space-xl">
+<div class="max-w-xl flex flex-col gap-1 sm:gap-space-2xs">
+<h2 class="font-headline-lg text-[22px] sm:text-[28px] md:text-[34px] text-on-surface tracking-tight font-semibold">
+            Let’s build something scalable.
+          </h2>
+<p class="font-body-md text-[14px] sm:text-[15px] text-secondary">
+            I’m always open to discussing complex backend challenges, systems architecture, or potential collaborations.
+          </p>
+</div>
+<div class="flex items-center gap-space-md shrink-0 w-full md:w-auto">
+<a class="inline-flex items-center justify-center bg-primary text-on-primary font-headline-sm text-[15px] sm:text-[16px] font-semibold px-space-xl py-3 rounded-lg hover:bg-primary-hover transition-colors shadow-sm gap-2 min-h-[44px] w-full md:w-auto" data-path="contact" href="#">
+<span>Get in Touch</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-low border-t border-outline-variant/40 py-space-xl sm:py-space-2xl">
+<div class="max-w-container-max mx-auto px-margin-mobile sm:px-space-xl lg:px-margin-desktop flex flex-col md:flex-row items-center justify-between gap-space-lg">
+<div class="flex flex-col items-center md:items-start gap-1 text-center md:text-left">
+<span class="font-body-sm text-[13px] sm:text-body-sm text-on-surface-variant">© 2024 Alex Dev. All rights reserved.</span>
+<span class="font-label-tech text-[12px] text-secondary">L6 Principal Systems &amp; Cloud Architect</span>
+</div>
+<div class="flex items-center gap-space-md flex-wrap justify-center">
+<a aria-label="GitHub Profile" class="min-h-[44px] min-w-[44px] p-2 text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center gap-1.5 font-label-tech text-[12px]" href="https://github.com" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+<span>GH</span>
+</a>
+<a aria-label="LinkedIn Profile" class="min-h-[44px] min-w-[44px] p-2 text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center gap-1.5 font-label-tech text-[12px]" href="https://linkedin.com" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px]">hub</span>
+<span>LI</span>
+</a>
+<a aria-label="X Profile" class="min-h-[44px] min-w-[44px] p-2 text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center gap-1.5 font-label-tech text-[12px]" href="https://x.com" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px]">tag</span>
+<span>X</span>
+</a>
+</div>
+<div class="flex items-center gap-space-md sm:gap-space-lg flex-wrap justify-center">
+<a class="font-body-sm text-[13px] sm:text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-2" data-path="privacy-policy" href="#">Privacy Policy</a>
+<a class="font-body-sm text-[13px] sm:text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-2" data-path="terms-of-service" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+</body></html>

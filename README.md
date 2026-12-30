@@ -1,15 +1,15 @@
-# MyPortfolio
+# Personal Website Platform
 
 A customizable full-stack portfolio platform built with Next.js, Spring Boot, and MySQL.
 
-MyPortfolio provides a public portfolio website and a protected administration interface for managing professional information, projects, experience, contact details, and visitor messages.
+Personal Website Platform provides a public portfolio website and a protected administration interface for managing professional information, projects, experience, contact details, and visitor messages.
 
 The project is designed as a reusable starting point that developers can adapt to their own professional profiles and portfolios.
 
 ## Project Structure
 
 ```text
-MyPortfolio/
+personal-website-platform/
 ├── frontend/       # Next.js application
 ├── backend/        # Spring Boot REST API
 ├── docs/           # Architecture and design documentation
@@ -62,7 +62,7 @@ MyPortfolio/
 
 ## Architecture
 
-MyPortfolio uses a layered monolithic architecture.
+The platform uses a layered monolithic architecture.
 
 - **Frontend:** Next.js handles the public website and administration interface.
 - **Backend:** Spring Boot provides REST APIs, business logic, authentication, and authorization.
@@ -87,8 +87,8 @@ Install:
 ### 1. Clone the Repository
 
 ```bash
-git clone <your-repository-url>
-cd MyPortfolio
+git clone https://github.com/ahmed-elkory/personal-website-platform.git
+cd personal-website-platform
 ```
 
 ### 2. Configure the Database
@@ -134,6 +134,8 @@ cp src/main/resources/application-local.example.properties \
 Update the database username and password in `application-local.properties` to match your local MySQL configuration.
 
 Do not commit this file or any real credentials.
+
+> **Development note:** Run the backend and frontend in separate terminal windows. Keep the backend running while starting the frontend.
 
 ### 4. Start the Backend
 

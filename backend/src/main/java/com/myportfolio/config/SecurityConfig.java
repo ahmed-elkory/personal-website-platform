@@ -6,6 +6,8 @@ import com.myportfolio.security.JsonLoginAuthenticationFilter;
 import com.myportfolio.security.RestAccessDeniedHandler;
 import com.myportfolio.security.RestAuthenticationEntryPoint;
 
+import com.myportfolio.security.LoginRateLimiter;
+
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -55,7 +57,8 @@ public class SecurityConfig {
             SecurityContextRepository securityContextRepository,
             CsrfTokenRepository csrfTokenRepository,
             RestAuthenticationEntryPoint authenticationEntryPoint,
-            RestAccessDeniedHandler accessDeniedHandler
+            RestAccessDeniedHandler accessDeniedHandler,
+            LoginRateLimiter loginRateLimiter
     ) throws Exception {
 
         JsonLoginAuthenticationFilter loginFilter =
@@ -64,8 +67,8 @@ public class SecurityConfig {
                         authenticationConverter,
                         errorWriter,
                         csrfTokenRepository,
-                        securityContextRepository
-
+                        securityContextRepository,
+                        loginRateLimiter
                 );
 
         http

@@ -62,11 +62,17 @@ class JsonLoginAuthenticationFilterIntegrationTest {
     @Autowired
     private ObjectMapper objectMapper;
 
+    @Autowired
+    private LoginRateLimiter loginRateLimiter;
+
     @BeforeEach
     void setUp() {
 
+        loginRateLimiter.reset();
+
         userRepository.deleteAll();
         userRepository.flush();
+
 
         User admin = new User(
                 ADMIN_EMAIL,
@@ -634,6 +640,82 @@ class JsonLoginAuthenticationFilterIntegrationTest {
         assertNotNull(authenticatedSession);
 
         return authenticatedSession;
+    }
+
+    @Test
+    void shouldBlockLoginAfterTenFailedAttempts()
+            throws Exception {
+
+        String invalidCredentials = """
+            {
+                "email": "admin-test@example.com",
+                "password": "WrongPassword123"
+            }
+            """;
+
+        for (int attempt = 1; attempt <= 10; attempt++) {
+            mockMvc.perform(
+                            post("/api/auth/login")
+                                    .with(csrf())
+                                    .contentType(MediaType.APPLICATION_JSON)
+                                    .content(invalidCredentials)
+                    )
+                    .andExpect(status().isUnauthorized());
+        }
+
+        mockMvc.perform(
+                        post("/api/auth/login")
+                                .with(csrf())
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(invalidCredentials)
+                )
+                .andExpect(status().isTooManyRequests())
+                .andExpect(jsonPath("$.status").value(429));
+    }
+
+    @Test
+    void shouldResetFailedAttemptsAfterSuccessfulLogin() throws Exception {
+
+        String invalidCredentials = """
+        {
+            "email": "admin-test@example.com",
+            "password": "WrongPassword123"
+        }
+        """;
+
+        for (int attempt = 1; attempt <= 9; attempt++) {
+            mockMvc.perform(
+                            post("/api/auth/login")
+                                    .with(csrf())
+                                    .contentType(MediaType.APPLICATION_JSON)
+                                    .content(invalidCredentials)
+                    )
+                    .andExpect(status().isUnauthorized());
+        }
+
+        String validCredentials = """
+        {
+            "email": "admin-test@example.com",
+            "password": "%s"
+        }
+        """.formatted(CORRECT_PASSWORD);
+
+        mockMvc.perform(
+                        post("/api/auth/login")
+                                .with(csrf())
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(validCredentials)
+                )
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.authenticated").value(true));
+
+        mockMvc.perform(
+                        post("/api/auth/login")
+                                .with(csrf())
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(invalidCredentials)
+                )
+                .andExpect(status().isUnauthorized());
     }
 
 }

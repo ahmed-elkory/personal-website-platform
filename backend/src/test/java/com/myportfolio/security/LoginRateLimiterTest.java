@@ -61,7 +61,7 @@ class LoginRateLimiterTest {
         rateLimiter = new LoginRateLimiter(clock);
     }
 
-    
+
 
     @Test
     void shouldBlockAfterTenFailedAttempts() {
